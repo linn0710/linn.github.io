@@ -1,0 +1,342 @@
+<!DOCTYPE html>  
+<html lang="vi">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>IELTS 11tin 1 - Sảnh chính & CBT</title>  
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">  
+    <style>  
+        :root {  
+            --primary: #0f172a;  
+            --secondary: #2563eb;  
+            --bg: #f1f5f9;  
+            --card-bg: #ffffff;  
+            --text: #1e293b;  
+            --cb-green: #28a745;  
+            --cb-bg: #fdf6ec;  
+        }  
+  
+        body { font-family: 'Inter', Arial, sans-serif; margin: 0; background-color: var(--bg); color: var(--text); display: flex; height: 100vh; overflow: hidden; }  
+  
+        /* SIDEBAR */  
+        aside { width: 260px; background: var(--primary); height: 100vh; color: white; display: flex; flex-direction: column; flex-shrink: 0; }  
+        aside .brand { padding: 25px; font-size: 20px; font-weight: 800; color: var(--secondary); border-bottom: 1px solid #1e293b; text-align: center; }  
+        aside nav { flex: 1; padding: 15px 0; }  
+        aside nav button { width: 100%; padding: 15px 25px; background: none; border: none; color: #94a3b8; text-align: left; cursor: pointer; font-size: 15px; transition: 0.3s; display: flex; align-items: center; gap: 12px; }  
+        aside nav button:hover, aside nav button.active { color: white; background: rgba(37, 99, 235, 0.1); border-right: 4px solid var(--secondary); }  
+  
+        /* MAIN CONTENT */  
+        main { flex: 1; padding: 20px 30px; display: flex; flex-direction: column; height: 100vh; box-sizing: border-box; overflow-y: auto; }  
+  
+        .section-card { display: none; flex-direction: column; height: 100%; }  
+        .active-section { display: flex; }  
+  
+        /* --- SẢNH CHÍNH (DASHBOARD) --- */  
+        .dashboard-container { display: flex; flex-direction: column; gap: 20px; height: 100%; }  
+          
+        /* Bảng Mục Tiêu */  
+        .target-board { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }  
+        .target-header { font-weight: bold; font-size: 18px; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; color: var(--primary); }  
+        .target-boxes { display: flex; gap: 15px; flex-wrap: wrap; }  
+        .t-box { border: 1px solid #e2e8f0; border-radius: 10px; padding: 15px; flex: 1; min-width: 90px; background: #fff; cursor: pointer; position: relative; text-align: center; transition: 0.2s; }  
+        .t-box:hover { border-color: var(--secondary); transform: translateY(-3px); box-shadow: 0 4px 10px rgba(37,99,235,0.1); }  
+        .t-box.overall { background: #fff1f0; border-color: #ffccc7; cursor: default; }  
+        .t-box.overall:hover { transform: none; box-shadow: none; border-color: #ffccc7; }  
+        .t-title { font-size: 13px; color: #64748b; margin-bottom: 5px; text-transform: uppercase; font-weight: 600; }  
+        .t-score { font-size: 28px; font-weight: 800; color: var(--primary); }  
+        .t-box.overall .t-score { color: #ef4444; }  
+        .t-box.overall .t-title { color: #ef4444; }  
+  
+        /* Khu vực ảnh động lực */  
+        .motivation-zone { flex: 1; background: white; border-radius: 12px; padding: 20px; border: 1px solid #e2e8f0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }  
+        .motivation-zone img { max-width: 100%; max-height: 450px; border-radius: 12px; object-fit: contain; }  
+        .motivation-zone h2 { color: var(--secondary); margin-bottom: 10px; }  
+  
+        /* --- GIAO DIỆN CBT (THI MÁY TÍNH) CHO READING / LISTENING --- */  
+        .cbt-container { display: flex; flex-direction: column; flex: 1; background: white; border-radius: 8px; border: 1px solid #e2e8f0; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }  
+        .cbt-header { display: flex; justify-content: space-between; padding: 10px 20px; background: var(--cb-bg); border-bottom: 1px solid #e2e8f0; font-weight: bold; color: #d97706; }  
+        .cbt-main { display: flex; flex: 1; overflow: hidden; }  
+          
+        .cbt-left, .cbt-right { flex: 1; overflow-y: auto; padding: 25px; line-height: 1.7; font-size: 15px; }  
+        .cbt-left { border-right: 4px solid #f1f5f9; }  
+          
+        .cbt-footer { background: var(--cb-bg); border-top: 1px solid #e2e8f0; padding: 10px 20px; display: flex; align-items: center; justify-content: center; gap: 10px; flex-shrink: 0; }  
+        .q-nav-group { display: none; background: white; border: 1px solid var(--cb-green); border-radius: 4px; overflow: hidden; }  
+        .q-nav-group.active { display: flex; flex-wrap: wrap; }  
+        .q-nav-btn { border: none; border-right: 1px solid #e2e8f0; background: transparent; padding: 6px 12px; cursor: pointer; font-size: 13px; }  
+        .q-nav-btn:hover { background: #e6f7ff; }  
+        .q-nav-btn.active { background: var(--cb-green); color: white; font-weight: bold; }  
+        .q-nav-btn.answered { border-bottom: 3px solid #333; }  
+  
+        h3.passage-title { text-align: center; font-size: 20px; margin-bottom: 20px; color: var(--primary); }  
+        .q-block { margin-bottom: 25px; background: #f8fafc; padding: 15px; border-radius: 8px; border: 1px solid #e2e8f0; }  
+        .q-num { background: #e6f7ff; color: #0050b3; width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; font-weight: bold; margin-right: 8px; }  
+        input[type="text"], textarea { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-family: inherit; }  
+          
+        .r-part, .l-part { display: none; }  
+        .r-part.active, .l-part.active { display: block; }  
+        .btn-action { background: var(--secondary); color: white; border: none; padding: 8px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; }  
+        .timer-float { position: fixed; top: 20px; right: 30px; background: #fee2e2; color: #ef4444; padding: 8px 15px; border-radius: 20px; font-weight: bold; z-index: 100; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }  
+    </style>  
+</head>  
+<body>  
+  
+<aside>  
+    <div class="brand"><i class="fas fa-graduation-cap"></i> IELTS 11tin 1</div>  
+    <nav>  
+        <button onclick="showMainTab('dashboard', this)" class="active"><i class="fas fa-home"></i> Sảnh chính</button>  
+        <button onclick="showMainTab('reading', this)"><i class="fas fa-book-open"></i> Reading</button>  
+        <button onclick="showMainTab('listening', this)"><i class="fas fa-headphones"></i> Listening</button>  
+        <button onclick="showMainTab('writing', this)"><i class="fas fa-pen-nib"></i> Writing</button>  
+        <button onclick="showMainTab('history', this)"><i class="fas fa-chart-line"></i> Performance</button>  
+    </nav>  
+</aside>  
+  
+<main>  
+    <div class="timer-float"><i class="fas fa-clock"></i> <span id="clock">60:00</span></div>  
+  
+    <!-- SẢNH CHÍNH (DASHBOARD) -->  
+    <div id="dashboard" class="section-card active-section">  
+        <div class="dashboard-container">  
+            <!-- Bảng Mục Tiêu -->  
+            <div class="target-board">  
+                <div class="target-header"><i class="fas fa-bullseye"></i> MỤC TIÊU CỦA BẠN</div>  
+                <div class="target-boxes">  
+                    <div class="t-box overall" title="Điểm Overall được tính tự động">  
+                        <div class="t-title">Overall Score</div>  
+                        <div class="t-score" id="score-overall">7.5</div>  
+                    </div>  
+                    <div class="t-box" onclick="updateScore('reading')" title="Nhấn để sửa điểm">  
+                        <div class="t-title">Reading</div><div class="t-score" id="score-reading">8.0</div>  
+                    </div>  
+                    <div class="t-box" onclick="updateScore('listening')" title="Nhấn để sửa điểm">  
+                        <div class="t-title">Listening</div><div class="t-score" id="score-listening">8.0</div>  
+                    </div>  
+                    <div class="t-box" onclick="updateScore('writing')" title="Nhấn để sửa điểm">  
+                        <div class="t-title">Writing</div><div class="t-score" id="score-writing">6.5</div>  
+                    </div>  
+                    <div class="t-box" onclick="updateScore('speaking')" title="Nhấn để sửa điểm">  
+                        <div class="t-title">Speaking</div><div class="t-score" id="score-speaking">6.5</div>  
+                    </div>  
+                </div>  
+                <p style="font-size: 12px; color: #94a3b8; margin-top: 10px; text-align: right;"><i>* Nhấp vào từng kỹ năng (R/L/W/S) để thay đổi mục tiêu. Điểm Overall tự động tính theo chuẩn IDP/BC.</i></p>  
+            </div>  
+  
+            <!-- Khu vực ảnh động lực -->  
+            <div class="motivation-zone">  
+                <h2>Sẵn sàng chinh phục IELTS chưa?</h2>  
+                <p style="color: #64748b; margin-bottom: 20px;">Lời dặn dò từ cô giáo, hãy nhớ kỹ trước khi bắt đầu làm bài nhé!</p>  
+                <!-- Đã sửa lại đường dẫn hình ảnh cho khớp với file bạn cung cấp -->  
+                <img src="thuy.jpg" alt="Cô Thúy dặn dò ôn tập">  
+            </div>  
+        </div>  
+    </div>  
+  
+    <!-- READING CBT -->  
+    <div id="reading" class="section-card">  
+        <div class="cbt-container">  
+            <div class="cbt-header">  
+                <span><i class="fas fa-book-reader"></i> Reading Test</span>  
+                <span id="r-passage-title" style="color:var(--text);">Reading Passage 1</span>  
+            </div>  
+              
+            <div class="cbt-main">  
+                <div class="cbt-left">  
+                    <div id="r-text-1" class="r-part active">  
+                        <h3 class="passage-title">Reading Passage 10: Malnutrition and children’s learning</h3>  
+                        <p><b>A</b> The impact of malnutrition on children’s learning is not simply that they are tired and unable to concentrate in class... Malnutrition in the first 1000 days has a devastating impact on children’s future potential.</p>  
+                        <p><b>B</b> This 1000-day window is a critical time for structural brain development. Good maternal nutrition is essential...</p>  
+                        <p><b>C</b> The impact is not just on academic achievement. Malnutrition is associated with children having lower self-esteem, self-confidence and career aspirations.</p>  
+                    </div>  
+                    <div id="r-text-2" class="r-part">  
+                        <h3 class="passage-title">Reading Passage 1: Could urban engineers learn from dance?</h3>  
+                        <p><b>A</b> The way we travel around cities has a major impact on whether they are sustainable. Transportation is estimated to account for 30% of energy consumption...</p>  
+                        <p><b>B</b> Dance might hold some of the answers... techniques used by choreographers to experiment with and design movement in dance could provide engineers with tools to stimulate new ideas in city-making.</p>  
+                    </div>  
+                    <div id="r-text-3" class="r-part">  
+                        <h3 class="passage-title">Reading Passage 2 & 3</h3>  
+                        <p><b>Passage 2:</b> The passenger pigeon was a legendary species. Flying in vast numbers across North America...</p>  
+                        <hr>  
+                        <p><b>Passage 3:</b> Humans start developing a sense of humour as early as six weeks old, when babies begin to laugh and smile in response to stimuli...</p>  
+                    </div>  
+                </div>  
+  
+                <div class="cbt-right">  
+                    <div id="r-quest-1" class="r-part active">  
+                        <p><i>Questions 1-4: Which paragraphs contain the following information?</i></p>  
+                        <div class="q-block"><span class="q-num">1</span> the psychological impact of malnutrition <input type="text" oninput="markAnswered('r', 1)"></div>  
+                        <div class="q-block"><span class="q-num">2</span> the effect of parental attitudes on children’s educational opportunities <input type="text" oninput="markAnswered('r', 2)"></div>  
+                        <div class="q-block"><span class="q-num">3</span> the cost to the world economy of childhood malnutrition <input type="text" oninput="markAnswered('r', 3)"></div>  
+                        <div class="q-block"><span class="q-num">4</span> the influence of childhood malnutrition on the national economy of individual nations <input type="text" oninput="markAnswered('r', 4)"></div>  
+                        <p><i>Questions 5-9: YES / NO / NOT GIVEN</i></p>  
+                        <div class="q-block"><span class="q-num">5</span> In developing nations, birth rates are falling at a slower rate than death rates. <input type="text" oninput="markAnswered('r', 5)"></div>  
+                        <script>for(let i=6; i<=13; i++) document.write(`<div class="q-block"><span class="q-num">${i}</span> Question ${i} <input type="text" oninput="markAnswered('r', ${i})"></div>`);</script>  
+                    </div>  
+                    <div id="r-quest-2" class="r-part">  
+                        <script>for(let i=14; i<=26; i++) document.write(`<div class="q-block"><span class="q-num">${i}</span> Question ${i} <input type="text" oninput="markAnswered('r', ${i})"></div>`);</script>  
+                    </div>  
+                    <div id="r-quest-3" class="r-part">  
+                        <script>for(let i=27; i<=40; i++) document.write(`<div class="q-block"><span class="q-num">${i}</span> Question ${i} <input type="text" oninput="markAnswered('r', ${i})"></div>`);</script>  
+                    </div>  
+                </div>  
+            </div>  
+  
+            <div class="cbt-footer">  
+                <div class="q-nav-group active" id="r-nav-1"><script>for(let i=1; i<=13; i++) document.write(`<button class="q-nav-btn r-btn" id="r-navbtn-${i}" onclick="switchReadingPart(1, ${i})">${i}</button>`);</script></div>  
+                <div class="q-nav-group" id="r-nav-2"><script>for(let i=14; i<=26; i++) document.write(`<button class="q-nav-btn r-btn" id="r-navbtn-${i}" onclick="switchReadingPart(2, ${i})">${i}</button>`);</script></div>  
+                <div class="q-nav-group" id="r-nav-3"><script>for(let i=27; i<=40; i++) document.write(`<button class="q-nav-btn r-btn" id="r-navbtn-${i}" onclick="switchReadingPart(3, ${i})">${i}</button>`);</script></div>  
+                <button class="btn-action" style="margin-left:auto;" onclick="alert('Nộp bài Reading thành công!')">Nộp bài</button>  
+            </div>  
+        </div>  
+    </div>  
+  
+    <!-- LISTENING CBT -->  
+    <div id="listening" class="section-card">  
+        <div class="cbt-container">  
+            <div class="cbt-header">  
+                <span><i class="fas fa-headphones"></i> Listening Test</span>  
+                <audio controls style="height:30px;"><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg"></audio>  
+            </div>  
+              
+            <div class="cbt-main">  
+                <div class="cbt-left" style="background:#f8fafc;">  
+                    <h3 class="passage-title">Instructions</h3>  
+                    <p>You will hear a number of different recordings and you will have to answer questions on what you hear.</p>  
+                </div>  
+                <div class="cbt-right">  
+                    <div id="l-quest-1" class="l-part active">  
+                        <h4>Part 1</h4>  
+                        <script>for(let i=1; i<=10; i++) document.write(`<div class="q-block"><span class="q-num">${i}</span> Question ${i} <input type="text" oninput="markAnswered('l', ${i})"></div>`);</script>  
+                    </div>  
+                    <div id="l-quest-2" class="l-part">  
+                        <h4>Part 2 & 3</h4>  
+                        <script>for(let i=11; i<=30; i++) document.write(`<div class="q-block"><span class="q-num">${i}</span> Question ${i} <input type="text" oninput="markAnswered('l', ${i})"></div>`);</script>  
+                    </div>  
+                    <div id="l-quest-3" class="l-part">  
+                        <h4>Part 4</h4>  
+                        <script>for(let i=31; i<=40; i++) document.write(`<div class="q-block"><span class="q-num">${i}</span> Question ${i} <input type="text" oninput="markAnswered('l', ${i})"></div>`);</script>  
+                    </div>  
+                </div>  
+            </div>  
+  
+            <div class="cbt-footer">  
+                <div class="q-nav-group active" id="l-nav-1"><script>for(let i=1; i<=10; i++) document.write(`<button class="q-nav-btn l-btn" id="l-navbtn-${i}" onclick="switchListeningPart(1, ${i})">${i}</button>`);</script></div>  
+                <div class="q-nav-group" id="l-nav-2"><script>for(let i=11; i<=30; i++) document.write(`<button class="q-nav-btn l-btn" id="l-navbtn-${i}" onclick="switchListeningPart(2, ${i})">${i}</button>`);</script></div>  
+                <div class="q-nav-group" id="l-nav-3"><script>for(let i=31; i<=40; i++) document.write(`<button class="q-nav-btn l-btn" id="l-navbtn-${i}" onclick="switchListeningPart(3, ${i})">${i}</button>`);</script></div>  
+                <button class="btn-action" style="margin-left:auto;" onclick="alert('Nộp bài Listening thành công!')">Nộp bài</button>  
+            </div>  
+        </div>  
+    </div>  
+  
+    <!-- WRITING -->  
+    <div id="writing" class="section-card">  
+        <div style="background: white; border-radius: 12px; padding: 20px; flex: 1; border: 1px solid #e2e8f0; display:flex; flex-direction:column;">  
+            <h3 style="color: var(--secondary);"><i class="fas fa-pen"></i> WRITING TASK 2</h3>  
+            <p>Some people believe that technology has made us more social. To what extent do you agree?</p>  
+            <textarea style="flex: 1; margin-top: 15px;" placeholder="Start writing your essay here..."></textarea>  
+            <button class="btn-action" style="margin-top: 20px; align-self: flex-end;">Chấm điểm AI</button>  
+        </div>  
+    </div>  
+  
+    <!-- HISTORY -->  
+    <div id="history" class="section-card">  
+        <div style="background: white; border-radius: 12px; padding: 20px; border: 1px solid #e2e8f0;">  
+            <h3>Lịch sử học tập</h3>  
+            <p>Chưa có dữ liệu bài làm. Vui lòng hoàn thành ít nhất một bài test.</p>  
+        </div>  
+    </div>  
+  
+</main>  
+  
+<script>  
+    // TÍNH ĐIỂM OVERALL TỰ ĐỘNG THEO CHUẨN IELTS  
+    function calculateOverall() {  
+        let r = parseFloat(document.getElementById('score-reading').innerText) || 0;  
+        let l = parseFloat(document.getElementById('score-listening').innerText) || 0;  
+        let w = parseFloat(document.getElementById('score-writing').innerText) || 0;  
+        let s = parseFloat(document.getElementById('score-speaking').innerText) || 0;  
+          
+        let avg = (r + l + w + s) / 4;  
+        let overall = Math.round(avg * 2) / 2;  
+          
+        document.getElementById('score-overall').innerText = overall.toFixed(1);  
+    }  
+  
+    // CẬP NHẬT MỤC TIÊU TỪNG KỸ NĂNG  
+    function updateScore(skill) {  
+        if (skill === 'overall') return;   
+          
+        let current = document.getElementById(`score-${skill}`).innerText;  
+        let input = prompt(`Nhập mục tiêu điểm cho ${skill.toUpperCase()} (0 - 9.0):`, current);  
+          
+        if (input !== null && input.trim() !== "") {  
+            let newScore = parseFloat(input);  
+            if (!isNaN(newScore) && newScore >= 0 && newScore <= 9) {  
+                document.getElementById(`score-${skill}`).innerText = newScore.toFixed(1);  
+                calculateOverall();   
+            } else {  
+                alert("Vui lòng nhập điểm số hợp lệ từ 0 đến 9.0!");  
+            }  
+        }  
+    }  
+  
+    calculateOverall();  
+  
+    // CHUYỂN TAB CHÍNH (SIDEBAR)  
+    function showMainTab(id, btn) {  
+        document.querySelectorAll('.section-card').forEach(s => s.style.display = 'none');  
+        document.querySelectorAll('aside nav button').forEach(b => b.classList.remove('active'));  
+        document.getElementById(id).style.display = 'flex';  
+        btn.classList.add('active');  
+          
+        if(id === 'reading') switchReadingPart(1, 1);  
+        if(id === 'listening') switchListeningPart(1, 1);  
+    }  
+  
+    // CHUYỂN PART BÊN TRONG READING  
+    function switchReadingPart(part, qNum) {  
+        document.getElementById('r-passage-title').innerText = "Reading Passage " + part;  
+        document.querySelectorAll('.r-part').forEach(el => el.classList.remove('active'));  
+        document.getElementById('r-text-' + part).classList.add('active');  
+        document.getElementById('r-quest-' + part).classList.add('active');  
+  
+        document.querySelectorAll('[id^="r-nav-"]').forEach(el => el.classList.remove('active'));  
+        document.getElementById('r-nav-' + part).classList.add('active');  
+  
+        document.querySelectorAll('.r-btn').forEach(btn => btn.classList.remove('active'));  
+        if(qNum) document.getElementById('r-navbtn-' + qNum).classList.add('active');  
+    }  
+  
+    // CHUYỂN PART BÊN TRONG LISTENING  
+    function switchListeningPart(part, qNum) {  
+        document.querySelectorAll('.l-part').forEach(el => el.classList.remove('active'));  
+        document.getElementById('l-quest-' + part).classList.add('active');  
+  
+        document.querySelectorAll('[id^="l-nav-"]').forEach(el => el.classList.remove('active'));  
+        document.getElementById('l-nav-' + part).classList.add('active');  
+  
+        document.querySelectorAll('.l-btn').forEach(btn => btn.classList.remove('active'));  
+        if(qNum) document.getElementById('l-navbtn-' + qNum).classList.add('active');  
+    }  
+  
+    // GẠCH ĐÁY KHI ĐÃ ĐIỀN ĐÁP ÁN (Mô phỏng CBT)  
+    function markAnswered(skill, qNum) {  
+        let btn = document.getElementById(`${skill}-navbtn-${qNum}`);  
+        let input = event.target.value.trim();  
+        if(input.length > 0) btn.classList.add('answered');  
+        else btn.classList.remove('answered');  
+    }  
+  
+    // Đồng hồ đếm ngược  
+    let time = 3600;  
+    setInterval(() => {  
+        if(time <= 0) return;  
+        time--;  
+        let m = Math.floor(time/60);  
+        let s = time % 60;  
+        document.getElementById('clock').innerText = `${m}:${s < 10 ? '0'+s : s}`;  
+    }, 1000);  
+</script>  
+  
+</body>  
+</html>  
